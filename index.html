@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" id="tc" content="#0b6e8f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Laptop">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Pustaka Laptop</title>
+<style>
+:root{--bg:#eef3f5;--panel:#fff;--ink:#13242c;--mute:#51666f;--line:#cfdbe0;--acc:#0b6e8f;--accbg:#d9eef5;--warn:#b4400b}
+:root[data-m=dark]{--bg:#0e1a20;--panel:#15252d;--ink:#e6eff2;--mute:#94a9b2;--line:#27404b;--warn:#f0985f}
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 16px 10px}
+.wrap{max-width:780px;margin:0 auto}
+h1{font:700 1.5rem/1.2 Georgia,"Times New Roman",serif;margin:0 0 8px}
+h1 small{font:400 .85rem system-ui,sans-serif;color:var(--mute);margin-left:8px}
+input[type=search]{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+input:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+nav button{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 14px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+main{max-width:780px;margin:0 auto;padding:18px 16px 60px}
+.lead{color:var(--mute);margin:0 0 16px}
+h2{font:700 1.25rem Georgia,serif;margin:22px 0 6px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:12px 4px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-weight:700}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 14px;padding:0 4px;max-width:68ch}
+.tag{font-size:.75rem;color:var(--acc);font-weight:600;margin-left:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chips button{border:1px solid var(--acc);background:transparent;color:var(--acc);padding:6px 14px;border-radius:8px;font:inherit;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:34%;color:var(--mute)}
+.box{background:var(--accbg);border-left:4px solid var(--acc);padding:10px 14px;margin:10px 0 16px;border-radius:0 8px 8px 0}
+.warn{border-left-color:var(--warn)}
+.empty{color:var(--mute);padding:20px 0}
+#st{margin:6px 0 0;font-size:.85rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Pustaka Laptop<small>Bisa dipakai tanpa internet</small></h1>
+<input type="search" id="q" placeholder="Cari topik, misalnya RAM, baterai, panas, SSD" aria-label="Cari topik">
+<nav id="nav" aria-label="Bagian"></nav>
+</div></header>
+<main id="app"></main>
+
+<script>
+const S=[
+{id:"komponen",n:"Komponen",d:"Isi laptop dan fungsi masing-masing bagian.",items:[
+["Prosesor (CPU)","Otak laptop yang menjalankan semua perintah. Pilihan umum: Intel Core i3/i5/i7/i9 dan Core Ultra, AMD Ryzen 3/5/7/9, Apple M-series, Qualcomm Snapdragon X. Lihat generasi dan jumlah core. Akhiran U atau P berarti hemat daya, H atau HX berarti bertenaga tinggi tetapi lebih panas dan boros baterai."],
+["RAM (memori kerja)","Tempat data sementara saat aplikasi berjalan. 8 GB cukup untuk tugas ringan, 16 GB nyaman untuk kuliah, kantor, dan multitasking, 32 GB ke atas untuk edit video, 3D, atau mesin virtual. Cek apakah RAM bisa ditambah atau disolder permanen di motherboard."],
+["Penyimpanan (SSD/HDD)","SSD NVMe paling cepat, SSD SATA menengah, HDD paling lambat tetapi murah per GB. Laptop modern sebaiknya memakai SSD. Kapasitas 512 GB aman untuk kebanyakan orang, 256 GB cepat penuh."],
+["Kartu grafis (GPU)","GPU terintegrasi cukup untuk kerja, film, dan game ringan. GPU dedicated (NVIDIA GeForce RTX, AMD Radeon) dibutuhkan untuk game berat, desain 3D, dan render. Perhatikan VRAM, semakin besar semakin lega untuk tekstur dan proyek besar."],
+["Layar","Ukuran 13–16 inci. Panel IPS memberi warna dan sudut pandang baik, OLED kontras dan warna terbaik, TN murah dengan warna terbatas. Resolusi minimal Full HD (1920×1080). Refresh rate 60 Hz untuk umum, 120–165 Hz untuk game. Kecerahan 300 nits ke atas nyaman dipakai di ruangan terang."],
+["Baterai","Diukur dalam Wh, semakin besar semakin awet (40–60 Wh umum). Daya tahan nyata tergantung prosesor, kecerahan, dan aplikasi. Charger USB-C Power Delivery praktis karena bisa dipakai bergantian dengan charger ponsel berdaya cukup."],
+["Port dan sambungan","USB-A untuk perangkat lama, USB-C untuk data, layar, dan pengisian daya, Thunderbolt/USB4 untuk kecepatan tinggi, HDMI untuk proyektor atau TV, jack audio 3,5 mm, slot kartu SD, dan LAN untuk kabel jaringan."],
+["Keyboard dan touchpad","Periksa jarak tekan tombol, backlight, dan layout (apakah ada numpad). Touchpad berkualitas baik terasa halus dan mendukung gestur multi-jari."],
+["Wi-Fi dan Bluetooth","Wi-Fi 6, 6E, atau 7 lebih cepat dan stabil bila router mendukung. Bluetooth 5.x dipakai untuk mouse, headset, dan speaker nirkabel."],
+["Webcam, mikrofon, speaker","Penting untuk rapat online. Webcam 1080p dan mikrofon peredam bising memberi hasil lebih jernih. Speaker laptop cukup untuk percakapan, headset lebih baik untuk musik."],
+["Pendingin dan casing","Kipas, heatsink, dan pipa panas menjaga suhu. Casing logam terasa kokoh, plastik lebih ringan dan murah. Laptop tipis biasanya lebih cepat panas saat beban berat."],
+["Sistem operasi","Windows paling luas aplikasinya, macOS stabil dan hemat baterai untuk kreator, Linux gratis dan ringan untuk pengembang dan laptop lama, ChromeOS sederhana untuk kerja berbasis web."]
+]},
+{id:"pilih",n:"Pilih Laptop",d:"Cocokkan spesifikasi dengan kebutuhan Anda.",chooser:true,items:[
+["Checklist membeli laptop baru","1) Tentukan kegunaan utama. 2) Prioritaskan SSD, RAM 16 GB, dan layar IPS. 3) Cek garansi resmi dan layanan servis di kota Anda. 4) Bandingkan bobot dan daya tahan baterai dari ulasan independen. 5) Coba keyboard dan layar langsung bila bisa."],
+["Checklist membeli laptop bekas","Periksa kondisi fisik, engsel, dan layar (titik mati, bayangan). Jalankan tes keyboard dan semua port. Cek kesehatan baterai dan SSD lewat aplikasi bawaan atau utilitas diagnostik. Pastikan tidak terkunci akun pemilik lama (Activation Lock atau akun perusahaan). Minta nota dan jangan membayar sebelum mencoba."],
+["Windows, macOS, Linux, ChromeOS","Windows: pilihan perangkat terbanyak, cocok untuk game dan aplikasi kantor. macOS: hanya di laptop Apple, kuat untuk desain, video, dan baterai awet. Linux: gratis, bisa menghidupkan laptop lama. ChromeOS: murah dan ringan, mengandalkan aplikasi web."],
+["Laptop gaming atau laptop tipis?","Laptop gaming punya GPU kuat dan pendingin besar tetapi berat, boros daya, dan baterai singkat. Laptop tipis ringan dan awet baterai tetapi tidak cocok untuk game berat. Pilih sesuai di mana laptop lebih sering dipakai."],
+["Memilih ukuran layar","13–14 inci mudah dibawa, 15–16 inci lebih lega untuk bekerja lama, 17 inci cocok bila jarang dibawa. Bobot 1,2–1,5 kg nyaman untuk mobilitas harian."]
+]},
+{id:"pakai",n:"Penggunaan",d:"Cara memakai laptop sehari-hari dengan efisien.",items:[
+["Langkah awal setelah laptop baru","Nyalakan dan selesaikan pengaturan awal. Jalankan pembaruan sistem. Pasang antivirus bawaan (Windows Security aktif). Buat akun pengguna dengan kata sandi kuat. Aktifkan enkripsi disk dan cadangan. Hapus aplikasi bawaan yang tidak perlu."],
+["Pintasan keyboard Windows","Ctrl+C salin, Ctrl+V tempel, Ctrl+Z urungkan, Ctrl+S simpan, Alt+Tab ganti jendela, Win+D tampilkan desktop, Win+L kunci layar, Win+Shift+S tangkap layar, Win+E buka File Explorer, Ctrl+Shift+Esc buka Task Manager."],
+["Pintasan keyboard macOS","Cmd+C salin, Cmd+V tempel, Cmd+Z urungkan, Cmd+Tab ganti aplikasi, Cmd+Spasi Spotlight, Cmd+Shift+4 tangkap area layar, Cmd+Q keluar aplikasi, Cmd+W tutup jendela."],
+["Menghemat baterai","Turunkan kecerahan layar, aktifkan mode hemat daya, tutup aplikasi latar belakang, matikan Bluetooth bila tidak dipakai, dan cabut perangkat USB yang tidak perlu. Hindari tab browser berlebihan."],
+["Keamanan data","Pakai kata sandi unik dan pengelola kata sandi. Aktifkan verifikasi dua langkah. Jangan membuka lampiran email mencurigakan. Perbarui sistem dan aplikasi secara rutin. Hindari software bajakan yang sering membawa malware."],
+["Mencadangkan data","Aturan 3-2-1: tiga salinan, dua media berbeda, satu salinan di luar lokasi. Contoh: file di laptop, hard disk eksternal, dan penyimpanan cloud. Uji sesekali apakah cadangan bisa dibuka."],
+["Menyambung ke proyektor atau TV","Hubungkan lewat HDMI atau USB-C. Di Windows tekan Win+P lalu pilih Duplikat atau Perluas. Di macOS buka Pengaturan Sistem lalu Layar."],
+["Bekerja tanpa internet","Simpan dokumen secara lokal atau aktifkan mode offline di aplikasi kantor, unduh peta dan film sebelum bepergian, dan sinkronkan lagi saat terhubung ke jaringan."]
+]},
+{id:"rawat",n:"Perawatan",d:"Menjaga laptop awet dan tetap cepat.",items:[
+["Merawat baterai","Hindari menyimpan baterai pada 0% atau 100% dalam waktu lama. Kisaran 20–80% ramah umur baterai. Jangan menjemur atau meninggalkan laptop di mobil panas. Gunakan charger asli atau yang berstandar sama."],
+["Membersihkan layar dan keyboard","Matikan laptop. Usap layar dengan kain mikrofiber sedikit lembap, jangan semprot cairan langsung. Bersihkan keyboard dengan kuas lembut atau udara tekan. Hindari alkohol pekat pada layar."],
+["Mengatur suhu","Letakkan di permukaan keras dan rata supaya lubang udara tidak tertutup. Pakai alas pendingin untuk beban berat. Bersihkan debu pada kipas setiap 1–2 tahun oleh teknisi bila mulai berisik atau panas."],
+["Menjaga ruang penyimpanan","Sisakan sedikitnya 15–20% ruang kosong di SSD agar kinerja tetap baik. Hapus file sementara, kosongkan Recycle Bin, dan pindahkan file besar ke penyimpanan eksternal."],
+["Pembaruan sistem dan driver","Pembaruan menambal celah keamanan dan memperbaiki bug. Ambil driver dari situs resmi produsen laptop. Perbarui BIOS hanya bila perlu dan jangan matikan laptop saat prosesnya berjalan."],
+["Membawa laptop","Gunakan tas berlapis busa, tutup layar dengan lembut, dan jangan menjepit kabel di antara layar dan keyboard. Jangan mengangkat laptop dengan memegang layar saja."]
+]},
+{id:"masalah",n:"Masalah Umum",d:"Gejala yang sering muncul dan langkah awal mengatasinya.",items:[
+["Laptop lambat","Cek aplikasi yang berat di Task Manager. Matikan program yang berjalan otomatis saat startup. Pastikan ruang SSD cukup, jalankan pemindaian malware, dan pertimbangkan menambah RAM atau mengganti HDD dengan SSD."],
+["Laptop cepat panas","Bersihkan ventilasi, pakai di permukaan rata, tutup aplikasi berat, dan perbarui driver. Jika tetap panas dan kipas berisik terus, kemungkinan pasta termal kering atau kipas penuh debu, bawa ke teknisi."],
+["Baterai cepat habis","Periksa laporan baterai (Windows: powercfg /batteryreport). Turunkan kecerahan dan tutup aplikasi latar. Baterai yang sudah bertahun-tahun memang menurun kapasitasnya dan bisa diganti."],
+["Wi-Fi tidak tersambung","Pastikan mode pesawat mati, restart router dan laptop, lupakan lalu sambungkan ulang jaringan, dan jalankan Network Troubleshooter. Perbarui driver Wi-Fi bila masih bermasalah."],
+["Laptop tidak mau menyala","Cabut semua perangkat lalu hubungkan charger dan tunggu beberapa menit. Tahan tombol daya 15–30 detik untuk reset daya. Coba charger lain. Bila tetap mati, bawa ke servis resmi."],
+["Layar hitam tetapi laptop menyala","Tekan Win+Ctrl+Shift+B di Windows untuk menyegarkan driver grafis. Hubungkan ke monitor eksternal untuk menguji. Jika monitor tampil normal, layar atau kabel fleksibelnya bermasalah."],
+["Layar biru (blue screen)","Catat kode errornya, perbarui driver, kembalikan ke titik pemulihan sistem, dan periksa RAM serta SSD dengan alat diagnostik. Layar biru berulang bisa berarti perangkat keras bermasalah."],
+["Suara tidak keluar","Cek volume dan perangkat output yang dipilih, lepas headset, jalankan pemecah masalah audio, dan pasang ulang driver audio."],
+["Keyboard atau touchpad tidak berfungsi","Restart, periksa apakah touchpad dimatikan lewat tombol Fn, perbarui driver, dan coba keyboard eksternal untuk memastikan masalahnya. Tumpahan cairan harus segera diperiksa teknisi."],
+["Penyimpanan penuh","Gunakan Storage Sense atau Pembersih Disk, hapus unduhan lama, copot aplikasi yang tidak dipakai, dan pindahkan foto serta video ke hard disk eksternal."]
+]},
+{id:"glosarium",n:"Glosarium",d:"Istilah yang sering muncul di spesifikasi.",items:[
+["BIOS / UEFI","Perangkat lunak dasar yang berjalan sebelum sistem operasi. Dipakai untuk mengatur urutan boot dan pengaturan perangkat keras."],
+["Driver","Program kecil yang membuat sistem operasi bisa berbicara dengan perangkat keras seperti Wi-Fi, audio, dan grafis."],
+["Core dan thread","Core adalah unit pemroses di dalam CPU. Thread adalah alur tugas yang bisa dikerjakan. Lebih banyak core membantu pekerjaan paralel seperti render video."],
+["TDP","Perkiraan daya dan panas maksimum yang dikeluarkan prosesor. Semakin tinggi biasanya semakin cepat dan panas."],
+["Thermal throttling","Penurunan kecepatan otomatis saat suhu terlalu tinggi, supaya perangkat tidak rusak."],
+["Nits","Satuan kecerahan layar. 300 nits cukup di dalam ruangan, 500 nits ke atas nyaman di tempat terang."],
+["Refresh rate","Berapa kali layar memperbarui gambar tiap detik (Hz). Angka tinggi membuat gerakan terasa halus."],
+["NVMe","Antarmuka SSD modern yang jauh lebih cepat daripada SATA."],
+["VRAM","Memori khusus pada GPU untuk menyimpan tekstur dan data grafis."],
+["Wh (watt-hour)","Satuan kapasitas baterai. Semakin besar nilainya, semakin banyak energi tersimpan."],
+["USB-C PD","Power Delivery: standar pengisian daya lewat USB-C yang mendukung daya besar."],
+["Benchmark","Uji performa untuk membandingkan kecepatan prosesor, grafis, atau penyimpanan."],
+["Bloatware","Aplikasi bawaan pabrik yang jarang dipakai dan menghabiskan ruang serta sumber daya."],
+["TPM","Chip keamanan yang menyimpan kunci enkripsi. Windows 11 membutuhkannya."],
+["Clean install","Memasang ulang sistem operasi dari nol sehingga laptop kembali bersih dari sampah dan masalah lama."]
+]},
+{id:"ini",n:"Laptop Ini",d:"Informasi yang bisa dibaca browser dari perangkat Anda.",dev:true,items:[]},
+{id:"tema",n:"Tema",d:"Atur warna dan mode tampilan aplikasi.",theme:true,items:[]}
+];
+const CH={
+"Pelajar dan kantor":["Core i3/i5, Ryzen 3/5, atau chip Apple M","8–16 GB","256–512 GB SSD","Terintegrasi","13–15 inci, Full HD IPS","8 jam atau lebih"],
+"Desain dan video":["Core i7, Ryzen 7, atau Apple M Pro","16–32 GB","512 GB–1 TB SSD NVMe","Dedicated atau chip kuat","Panel akurat warna (OLED/IPS, sRGB 100%)","Sedang, sering dicolok"],
+"Gaming":["Core i7/i9 seri H, Ryzen 7/9 seri HX","16–32 GB","1 TB SSD NVMe","RTX atau Radeon dedicated","15–17 inci, 120 Hz ke atas","Singkat, selalu dicolok"],
+"Programmer":["Core i5/i7, Ryzen 5/7, atau Apple M","16–32 GB","512 GB SSD","Terintegrasi cukup","14–16 inci, resolusi tinggi","8 jam atau lebih"],
+"Mobilitas tinggi":["Seri U/P hemat daya atau Apple M","16 GB","512 GB SSD","Terintegrasi","13–14 inci, bobot di bawah 1,4 kg","10 jam atau lebih"]
+};
+const LB=["Prosesor","RAM","Penyimpanan","Grafis","Layar","Baterai"];
+let cur="komponen",ch="Pelajar dan kantor",term="";
+const TH={"Biru laut":["#0b6e8f","#d9eef5","#5ec4e3","#173a47"],"Hutan":["#1b7f4b","#d8f0e2","#6fd49a","#173a28"],"Anggur":["#7b3fb5","#eadcf7","#c49bf0","#2d1d42"],"Jingga":["#b4510b","#fbe5d3","#f5a45c","#42250f"]};
+let tn="Biru laut",md="auto";
+try{tn=localStorage.getItem("pl-t")||tn;md=localStorage.getItem("pl-m")||md}catch(e){}
+if(!TH[tn])tn="Biru laut";
+function applyTheme(){
+ const dk=md=="gelap"||(md=="auto"&&matchMedia("(prefers-color-scheme:dark)").matches),r=document.documentElement,c=TH[tn],o=dk?2:0;
+ r.dataset.m=dk?"dark":"light";r.style.setProperty("--acc",c[o]);r.style.setProperty("--accbg",c[o+1]);
+ document.getElementById("tc").content=getComputedStyle(r).getPropertyValue("--bg").trim();
+}
+function themePanel(){
+ const b=(a,k,l,on)=>`<button data-${a}="${k}" aria-pressed="${on}">${l}</button>`;
+ return `<h2>Warna</h2><div class="chips">${Object.keys(TH).map(k=>b("th",k,k,k==tn)).join("")}</div><h2>Mode</h2><div class="chips">${[["auto","Otomatis"],["terang","Terang"],["gelap","Gelap"]].map(k=>b("md",k[0],k[1],k[0]==md)).join("")}</div><div class="box">Pilihan tema disimpan di perangkat ini.</div>`}
+const $=id=>document.getElementById(id),app=$("app");
+function item(a,tag){return `<details><summary><span>${a[0]}${tag?`<span class="tag">${tag}</span>`:""}</span></summary><p>${a[1]}</p></details>`}
+function chooser(){
+ return `<h2>Pilih sesuai kebutuhan</h2><div class="chips">${Object.keys(CH).map(k=>`<button data-ch="${k}" aria-pressed="${k==ch}">${k}</button>`).join("")}</div>
+ <table>${CH[ch].map((v,i)=>`<tr><td>${LB[i]}</td><td>${v}</td></tr>`).join("")}</table>
+ <div class="box">Angka di atas adalah acuan umum, bukan aturan mutlak. Kebutuhan Anda bisa lebih ringan atau lebih berat tergantung aplikasi yang dipakai.</div>`}
+function device(){
+ return `<table id="dv"></table><div class="box warn" style="margin-top:14px">Browser hanya menampilkan perkiraan dan sering menyembunyikan detail demi privasi. Untuk spesifikasi lengkap: Windows buka Pengaturan lalu Sistem lalu Tentang (atau tekan Win+R lalu ketik dxdiag), macOS pilih menu Apple lalu Tentang Mac Ini.</div>`}
+function fillDevice(){
+ const t=$("dv");if(!t)return;
+ const r=[["Platform",navigator.userAgentData?.platform||navigator.platform||"Tidak diketahui"],
+ ["Jumlah thread CPU",navigator.hardwareConcurrency||"Tidak diketahui"],
+ ["RAM (perkiraan)",navigator.deviceMemory?"sekitar "+navigator.deviceMemory+" GB (nilai dibulatkan browser)":"Tidak dilaporkan browser"],
+ ["Resolusi layar",screen.width+" × "+screen.height+" piksel (skala "+(window.devicePixelRatio||1)+"×)"],
+ ["Bahasa",navigator.language],["Status jaringan",navigator.onLine?"Online":"Offline"],["Baterai","Membaca..."]];
+ const draw=()=>t.innerHTML=r.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("");
+ draw();
+ if(navigator.getBattery){navigator.getBattery().then(b=>{r[6][1]=Math.round(b.level*100)+"% ("+(b.charging?"sedang mengisi":"tidak mengisi")+")";draw()}).catch(()=>{r[6][1]="Tidak tersedia";draw()})}
+ else{r[6][1]="Tidak dilaporkan browser";draw()}
+}
+function render(){
+ if(term){
+  const k=term.toLowerCase();let n=0,h="";
+  S.forEach(s=>s.items.forEach(a=>{if((a[0]+" "+a[1]).toLowerCase().includes(k)){n++;h+=item(a,s.n)}}));
+  app.innerHTML=`<p class="lead">${n} hasil untuk “${term.replace(/</g,"&lt;")}”</p>`+(h||`<p class="empty">Tidak ada topik yang cocok. Coba kata lain, misalnya “baterai”, “RAM”, atau “panas”.</p>`);
+  $("nav").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));
+ }else{
+  const s=S.find(x=>x.id==cur);
+  app.innerHTML=`<p class="lead">${s.d}</p>`+(s.chooser?chooser():"")+(s.dev?device():"")+(s.theme?themePanel():"")+s.items.map(a=>item(a)).join("");
+  fillDevice();
+ }
+}
+function nv(){$("nav").innerHTML=S.map(s=>`<button data-s="${s.id}" aria-pressed="${!term&&s.id==cur}">${s.n}</button>`).join("")}
+const nav=$("nav");
+nav.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;cur=b.dataset.s;term="";$("q").value="";nv();render();scrollTo(0,0)});
+app.addEventListener("click",e=>{const b=e.target.closest("[data-ch],[data-th],[data-md]");if(!b)return;
+ if(b.dataset.ch)ch=b.dataset.ch;
+ if(b.dataset.th){tn=b.dataset.th;try{localStorage.setItem("pl-t",tn)}catch(x){}}
+ if(b.dataset.md){md=b.dataset.md;try{localStorage.setItem("pl-m",md)}catch(x){}}
+ applyTheme();render()});
+$("q").addEventListener("input",e=>{term=e.target.value.trim();nv();render()});
+applyTheme();nv();render();
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",applyTheme);
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
